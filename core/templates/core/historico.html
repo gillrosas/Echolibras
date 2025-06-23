@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <title>Histórico de Traduções</title>
+    <link rel="stylesheet" href="{% static 'css/historico.css' %}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo"><a>HISTÓRICO DE TRADUÇÕES</a></div>
+            <ul>
+                <li><a href="{% url 'index' %}">TRADUTOR DE ÁUDIO</a></li>
+                <li><a href="{% url 'home' %}">PÁGINA INICIAL</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="#">Olá, {{ user.username }}</a></li>
+                    <li><a href="{% url 'logout' %}">Sair</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Entrar</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="texto">
+        <h2>Seus Últimos Textos Traduzidos</h2>
+
+        {% if traducoes %}
+            <ul>
+                {% for traducao in traducoes %}
+                    <li>
+                        <p><strong>Data:</strong> {{ traducao.data|date:"d/m/Y H:i" }}</p>
+                        <p><strong>Texto:</strong> {{ traducao.texto }}</p>
+                    </li>
+                    <hr>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Você ainda não possui traduções.</p>
+        {% endif %}
+    </div>
+</main>
+
+</body>
+</html>

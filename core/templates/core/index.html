@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <title>ECHOLIBRAS</title>
+    <link rel="stylesheet" href="{% static 'css/texto_em_audio.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="navdiv">
+                <div class="logo"><a href="#">TRADUTOR DE ÁUDIO PARA LIBRAS</a></div>
+                <ul>
+                    <li><a href="{% url 'historico' %}">HISTORICO</a></li>
+                    <li><a href="{% url 'home' %}">PÁGINA INICIAL</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="#">Olá, {{ user.username }}</a></li>
+                        <li><a href="{% url 'logout' %}">Sair</a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}">Entrar</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <div style="padding:20px">
+            <h1>Aperte em iniciar para captar o áudio</h1>
+            <img src="../../static/assets/microfone 2.jpg" height="40" width="50"/>
+            <button class="btn btn-success" id="btnStart">Iniciar</button>
+            <button class="btn btn-danger" id="btnStop">Parar</button>
+        </div>
+        <div class="texto"></div>
+        <div vw class="enabled">
+            <div vw-access-button class="active"></div>
+            <div vw-plugin-wrapper>
+                <div class="vw-plugin-top-wrapper"></div>
+            </div>
+        </div>
+
+        <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+        <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+        <script src="{% static 'js/index.js' %}"></script>
+    </main>
+</body>
+</html>

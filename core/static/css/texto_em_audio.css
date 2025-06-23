@@ -1,0 +1,134 @@
+/*Margens*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+
+}
+/*letras*/
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    justify-content: center;
+    background-color: #F2F2F2;
+}
+/*Borda superior*/
+header {
+    padding: 2.5rem;
+    background-color: #003080;
+    text-align: center;
+}
+/*central do titulo*/
+.navdiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/*letra do titulo*/
+.logo {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #000000;
+}
+/*Cor da letra*/
+.logo a {
+    color: white;
+}
+/*espaçamento entre os botões de atalhos*/
+.navdiv ul {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/*sinais antes dos botões de atalhos*/
+li {
+    list-style: none;
+}
+/*formatação das teclas de atalhos*/
+li a {
+    color: white;
+    font-size: 1.225rem;
+    font-weight: bold;
+    transition: color 0.5s ease;
+
+}
+
+/*cor ao passar o mouse por cima dos botoões de atalho*/
+li a:hover {
+    color: #007EA7;
+}
+
+/*central da main*/
+main {
+    max-width: 1200px;
+    margin: 0.5rem auto;
+    padding: 2rem;
+    text-align: center;
+    text-decoration: none;
+}
+/*tamanho da imagem do microfone*/
+img {
+    vertical-align: middle;
+    margin-left: 1rem;
+}
+
+/*botoões de inicar e parar*/
+.btn {
+    margin-top: 1rem;
+    margin-right: 0.5rem;
+    border-radius: 0.625rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.125rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    text-transform: uppercase;
+    background-color: #023E8A;
+    color: white;
+}
+
+/*Efeitos dos botões*/
+.btn:hover {
+    background-color: #007EA7;
+    transform: scale(1.15);
+}
+
+/*Caixa de texto onde e guardado o que está sendo dito*/
+.texto {
+    font-family: Arial, sans-serif;
+    front-size: 0.7rem;
+    background-color: #d8d8d8;
+    border: 5px solid #003080;
+    border-radius: 2.5rem;
+    padding: 3rem;
+    margin: 2rem auto;
+    max-width: 900px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    height: 300px;
+    overflow-y: auto;
+
+
+}
+
+/*Cor das letras da caixa de texto*/
+.texto p {
+    margin: 0.5rem 0;
+    line-height: 0.9;
+    front-size: 0.7rem;
+    color: black;
+    font-weight: bold;
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

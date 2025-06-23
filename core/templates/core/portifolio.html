@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Página Inicial</title>
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+ <style>
+   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+   body {
+     font-family: 'Poppins', sans-serif;
+   }
+   .nav-list {
+     display: flex;
+     list-style: none;
+     margin: 0;
+     padding: 0;
+   }
+   .nav-item {
+     margin-right: 15px;
+   }
+   .nav-link {
+     font-size: 1.55rem;
+     padding: 0.25rem 0.75rem;
+     font-weight: bold;
+   }
+   footer {
+     position: relative;
+     bottom: 0;
+     width: 100%;
+   }
+   .description-box {
+     background-color: #ffffff;
+     border: 0.5px solid #939393;
+     border-radius: 100px;
+     font-size: 1.25rem;
+     line-height: 1.25;
+     min-width: 400px;
+     max-width: 175px;
+     flex: 1;
+   }
+   .description-box2 p {
+     margin: 0;
+   }
+   .tools-box {
+     background-color: #f8f9fa;
+     border-radius: 10px;
+     padding: 15px;
+     text-align: left;
+     max-width: 400px;
+   }
+   .tools-box h5 {
+     font-weight: bold;
+   }
+   .tools-box ul {
+     padding-left: 15px;
+   }
+   .tools-box li {
+     list-style-type: none;
+     margin-bottom: 8px;
+   }
+   .tools-box li span {
+     color: #007bff;
+     font-weight: bold;
+   }
+   .page-margin-bottom {
+     margin-bottom: 50px;
+   }
+ </style>
+</head>
+<body class="bg-light">
+ <header class="bg-primary text-white py-3 shadow">
+   <div class="container d-flex justify-content-between align-items-center">
+     <div class="logo">
+       <h1 class="h2 m-2" style="font-family: Arial, sans-serif; font-weight: bold">PORTFÓLIO</h1>
+     </div>
+     <ul class="nav-list">
+       <li class="nav-item h2 m-2">
+         <a class="nav-link text-white" href="#">PÁGINA INICIAL</a>
+       </li>
+       <li class="nav-item h2 m-2">
+         <a class="nav-link text-white">Usuário</a>
+       </li>
+     </ul>
+   </div>
+ </header>
+
+ <div class="d-flex justify-content-center align-items-center" style="min-height: 19vh; margin-top: 1px;">
+   <div class="container text-center description-box2 p-3">
+     <h2 class="text-primary mb-2" style="font-size: 2rem; font-weight: bold">Seja bem-vindo ao portfólio do projeto EchoLibras</h2>
+   </div>
+ </div>
+
+ <main class="d-flex align-items-center justify-content-center vh-50 page-margin-bottom">
+   <div class="container text-center">
+     <div class="d-flex justify-content-center gap-3 flex-wrap">
+       <div class="text-center">
+         <a class="text-decoration-none">
+           <img src="../../static/assets/PDF3.png" class="img-fluid rounded shadow" alt="Leitor de PDF" style="width: 350px; height: 350px; object-fit: cover;">
+         </a>
+         <div class="description-box mt-3 p-3 text-dark shadow rounded">
+           <p>Marcio</p>
+         </div>
+       </div>
+
+       <div class="text-center">
+         <a class="text-decoration-none">
+           <img src="../../static/assets/PDF3.png" class="img-fluid rounded shadow" alt="Leitor de PDF" style="width: 350px; height: 350px; object-fit: cover;">
+         </a>
+         <div class="description-box mt-3 p-3 text-dark shadow rounded">
+           <p>Gillane</p>
+         </div>
+       </div>
+
+       <div class="text-center">
+         <a class="text-decoration-none">
+           <img src="../../static/assets/librasPP.png" class="img-fluid rounded shadow" alt="Tradutor de Texto para Áudio" style="width: 350px; height: 350px; object-fit: cover;">
+         </a>
+         <div class="description-box mt-3 p-3 text-dark shadow rounded">
+           <p>Gabriel</p>
+         </div>
+       </div>
+     </div>
+
+     <!-- Ferramentas fora das imagens -->
+     <div class="tools-box mt-4 shadow mx-auto">
+       <h5 class="text-primary">Ferramentas Utilizadas:</h5>
+       <ul>
+         <li><span>&#8226;</span> Bootstrap (Adicionar Descrição) </li>
+         <li><span>&#8226;</span> Django (Adicionar Descrição) </li>
+         <li><span>&#8226;</span> PyCharm (Adicionar Descrição) </li>
+         <li><span>&#8226;</span> VLibras (Adicionar Descrição) </li>
+       </ul>
+     </div>
+   </div>
+ </main>
+
+ <footer class="bg-primary text-white py-0 text-center shadow">
+   <p class="mb-1">Direitos reservados ao time @Softlink</p>
+ </footer>
+
+ <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

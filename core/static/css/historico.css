@@ -1,0 +1,98 @@
+/*Margens*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+
+}
+/*letras*/
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    justify-content: center;
+    background-color: #F2F2F2;
+}
+/*Borda superior*/
+header {
+    padding: 2.5rem;
+    background-color: #003080;
+    text-align: center;
+}
+/*central do titulo*/
+.navdiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/*letra do titulo*/
+.logo {
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+}
+/*Cor da letra*/
+.logo a {
+    color: white;
+}
+/*espaçamento entre os botões de atalhos*/
+.navdiv ul {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/*sinais antes dos botões de atalhos*/
+li {
+    list-style: none;
+}
+/*formatação das teclas de atalhos*/
+li a {
+    color: white;
+    font-size: 1.225rem;
+    font-weight: bold;
+    transition: color 0.5s ease;
+
+}
+
+/* Caixa de texto onde é guardado o que está sendo dito */
+.texto {
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    background-color: #d8d8d8;
+    border: 5px solid #003080;
+    border-radius: 2.5rem;
+    padding: 1rem;
+    margin: 1rem auto;
+    max-width: 900px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    height: 50px;
+    text-align: center;
+    overflow: hidden;
+    transition: all 0.2s ease-in-out;
+}
+
+.texto:hover {
+    height: auto;
+    padding: 10rem;
+    margin: 1rem auto;
+}
+
+
+/*Cor das letras da caixa de testo*/
+.texto p {
+    margin: 0;
+    line-height: 0.8;
+    color: black;
+    font-weight: bold;
+    animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

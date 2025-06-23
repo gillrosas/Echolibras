@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enviar PDF</title>
+</head>
+<body>
+    <h1>Enviar um arquivo PDF</h1>
+    <form method="post" enctype="multipart/form-data" action="{% url 'processar_pdf' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
