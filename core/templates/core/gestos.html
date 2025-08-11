@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Reconhecimento de Gestos - Libras</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.9.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    #webcam-container {
+      margin: 0 auto;
+      width: fit-content;
+      border: 3px solid #007bff;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    #recognized-letter {
+      font-size: 5rem;
+      font-weight: bold;
+      color: #007bff;
+      margin: 20px 0;
+    }
+
+    #instructions {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    #label-container {
+      display: none; /* Escondemos a lista de probabilidades */
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 8px;
+      background-color: #dc3545;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #c82333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Reconhecimento de Gestos</h1>
+  <p id="instructions">Mostre um gesto com a mão para a câmera</p>
+
+  <div id="webcam-container"></div>
+
+  <div id="recognized-letter">🤚</div>
+
+  <div id="label-container"></div>
+
+  <button onclick="desligarCamera()">Desligar câmera</button>
+
+  <script>
+    const URL = "https://teachablemachine.withgoogle.com/models/tvQBNjHLQ/";
+    let model, webcam, labelContainer, maxPredictions;
+    let loopAtivo = true;
+
+    async function init() {
+      const modelURL = URL + "model.json";
+      const metadataURL = URL + "metadata.json";
+
+      model = await tmImage.load(modelURL, metadataURL);
+      maxPredictions = model.getTotalClasses();
+
+      webcam = new tmImage.Webcam(400, 400, true);
+      await webcam.setup();
+      await webcam.play();
+      window.requestAnimationFrame(loop);
+
+      document.getElementById("webcam-container").appendChild(webcam.canvas);
+      labelContainer = document.getElementById("label-container");
+      for (let i = 0; i < maxPredictions; i++) {
+        labelContainer.appendChild(document.createElement("div"));
+      }
+    }
+
+    async function loop() {
+      if (!loopAtivo) return;
+      webcam.update();
+      await predict();
+      window.requestAnimationFrame(loop);
+    }
+
+    async function predict() {
+      const prediction = await model.predict(webcam.canvas);
+      let bestMatch = { className: '', probability: 0 };
+
+      for (let i = 0; i < maxPredictions; i++) {
+        const prob = prediction[i].probability;
+        const name = prediction[i].className;
+        if (prob > bestMatch.probability) {
+          bestMatch = { className: name, probability: prob };
+        }
+        labelContainer.childNodes[i].innerHTML = `${name}: ${(prob * 100).toFixed(2)}%`;
+      }
+
+      // Exibe a letra com confiança maior que 80%
+      if (bestMatch.probability > 0.8) {
+        document.getElementById("recognized-letter").innerText = bestMatch.className.toUpperCase();
+      } else {
+        document.getElementById("recognized-letter").innerText = "🤚";
+      }
+    }
+
+    async function desligarCamera() {
+      loopAtivo = false;
+      if (webcam && webcam.stream) {
+        webcam.stop();
+      }
+      document.getElementById("webcam-container").innerHTML = "";
+      document.getElementById("recognized-letter").innerText = "Câmera desligada";
+    }
+
+    init();
+  </script>
+
+</body>
+</html>
