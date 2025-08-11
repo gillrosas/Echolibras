@@ -1,48 +1,270 @@
 <!DOCTYPE html>
 {% load static %}
 <html lang="pt">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-    <title>ECHOLIBRAS</title>
-    <link rel="stylesheet" href="{% static 'css/texto_em_audio.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>ECHOLIBRAS - Tradutor de Áudio para Libras</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar-custom {
+            background-color: #007bff;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .navbar-custom .navbar-brand {
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 2.25rem;
+            margin: 0 0.5rem;
+            white-space: nowrap;
+        }
+
+        .navbar-custom .nav-link {
+            color: #ffffff;
+            font-weight: bold;
+            letter-spacing: 0.01rem;
+            font-size: 1.55rem;
+            padding: 0.25rem 0.75rem;
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .navbar-custom .navbar-nav {
+            flex-direction: row;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .navbar-custom .btn-custom {
+            font-weight: bold;
+            font-size: 1.55rem;
+            padding: 0.25rem 0.75rem;
+            margin-left: 8px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+            border-radius: .375rem;
+            border: 1px solid;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+            color: #ffffff;
+            background-color: transparent;
+        }
+
+        .navbar-custom .btn-logout {
+            border-color: #007bff;
+        }
+
+        .navbar-custom .btn-logout:hover {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: #fff;
+        }
+
+        .navbar-custom .btn-login {
+            border-color: #ffffff;
+        }
+
+        .navbar-custom .btn-login:hover {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: #fff;
+        }
+
+        .navbar-custom .navbar-toggler {
+            display: none;
+        }
+
+        .navbar-custom .navbar-collapse {
+            display: flex !important;
+            justify-content: flex-end;
+            flex-grow: 1;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 20px;
+            padding-top: 40px;
+            text-align: center;
+        }
+
+        .main-title {
+            color: #007bff;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .mic-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .mic-icon {
+            width: 50px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .btn-group-custom {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-start-custom {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: #ffffff;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-start-custom:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            color: #ffffff;
+        }
+
+        .btn-stop-custom {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            color: #ffffff;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-stop-custom:hover {
+            background-color: #004085;
+            border-color: #004085;
+            color: #ffffff;
+        }
+
+        .texto-output {
+            margin-top: 20px;
+            padding: 20px;
+            border: 2px solid #007bff;
+            border-radius: 15px;
+            background-color: #f8f9fa;
+            min-height: 150px;
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            overflow-y: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .texto-output:hover {
+            border-color: #0056b3;
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+        }
+
+        footer {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 0.5rem 0;
+            text-align: center;
+            box-shadow: 0 -0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            margin-top: auto;
+        }
+    </style>
 </head>
+
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="navdiv">
-                <div class="logo"><a href="#">TRADUTOR DE ÁUDIO PARA LIBRAS</a></div>
-                <ul>
-                    <li><a href="{% url 'historico' %}">HISTORICO</a></li>
-                    <li><a href="{% url 'home' %}">PÁGINA INICIAL</a></li>
+    <header class="navbar-custom shadow">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
+            <div class="logo">
+                <a class="navbar-brand" href="#">TRADUTOR DE ÁUDIO PARA LIBRAS</a>
+            </div>
+
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'historico' %}">HISTÓRICO</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">PÁGINA INICIAL</a>
+                    </li>
                     {% if user.is_authenticated %}
-                        <li><a href="#">Olá, {{ user.username }}</a></li>
-                        <li><a href="{% url 'logout' %}">Sair</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">Olá, {{ user.username }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn-custom btn-logout" href="{% url 'logout' %}">Sair</a>
+                    </li>
                     {% else %}
-                        <li><a href="{% url 'login' %}">Entrar</a></li>
+                    <li class="nav-item">
+                        <a class="btn-custom btn-login" href="{% url 'login' %}">Entrar</a>
+                    </li>
                     {% endif %}
                 </ul>
             </div>
-        </nav>
-    </header>
-    <main>
-        <div style="padding:20px">
-            <h1>Aperte em iniciar para captar o áudio</h1>
-            <img src="../../static/assets/microfone 2.jpg" height="40" width="50"/>
-            <button class="btn btn-success" id="btnStart">Iniciar</button>
-            <button class="btn btn-danger" id="btnStop">Parar</button>
         </div>
-        <div class="texto"></div>
-        <div vw class="enabled">
+    </header>
+    <main class="container">
+        <h1 class="my-4 main-title">Aperte em iniciar para captar o áudio</h1>
+        <div class="mic-section">
+            <img src="{% static 'assets/microfone 2.jpg' %}" alt="Ícone de Microfone" class="img-fluid mic-icon" />
+            <div class="btn-group-custom" role="group" aria-label="Controles de Áudio">
+                <button type="button" class="btn btn-lg btn-start-custom" id="btnStart">Iniciar</button>
+                <button type="button" class="btn btn-lg btn-stop-custom" id="btnStop">Parar</button>
+            </div>
+        </div>
+        <div class="texto-output" id="texto-traduzido">
+            O áudio traduzido aparecerá aqui.
+        </div>
+
+        <div vw class="enabled mt-auto p-3">
             <div vw-access-button class="active"></div>
             <div vw-plugin-wrapper>
                 <div class="vw-plugin-top-wrapper"></div>
             </div>
         </div>
 
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcOdihg7waM/Xjmh0o2yS"
+            crossorigin="anonymous"></script>
         <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-        <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+        <script>
+            new window.VLibras.Widget('https://vlibras.gov.br/app');
+        </script>
         <script src="{% static 'js/index.js' %}"></script>
     </main>
+
+    <footer class="text-white py-1 text-center shadow">
+        <p class="mb-0">Direitos reservados ao time @Softlink</p>
+    </footer>
+
 </body>
+
 </html>

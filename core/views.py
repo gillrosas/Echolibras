@@ -1,6 +1,6 @@
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import logout
@@ -12,7 +12,7 @@ from .forms import UploadFileForm
 from .utils import extrair_texto_pdf
 from django.utils import timezone
 
-# Incio da mensagem de erro
+
 def login_view(request):
     error_message = None
 
@@ -33,6 +33,9 @@ def login_view(request):
 
 def index(request):
     return render(request, 'core/index.html')
+
+def gestos(request):
+    return render(request, 'core/gestos.html')
 
 def pagHome(request):
     return render(request, 'core/home.html')
@@ -114,6 +117,20 @@ def processar_pdf(request):
         if form.is_valid():
             arquivo_pdf = request.FILES['arquivo']
             texto_extraido = extrair_texto_pdf(arquivo_pdf)
+            # Caso o texto extraído seja vazio, pode adicionar mensagem
+            if not texto_extraido.strip():
+                texto_extraido = "Nenhum texto extraído do PDF."
             return render(request, 'core/exibir_texto.html', {'texto': texto_extraido})
+        else:
+            # Form inválido, retorne o form para upload novamente
+            return render(request, 'core/upload_pdf.html', {'form': form})
     else:
-        return render(request, 'core/upload_pdf.html', {'form': UploadFileForm()})
+        form = UploadFileForm()
+        return render(request, 'core/upload_pdf.html', {'form': form})
+
+@login_required
+def deletar_traducao(request, traducao_id):
+    if request.method == 'POST':
+        traducao = get_object_or_404(Traducao, id=traducao_id, usuario=request.user)
+        traducao.delete()
+    return redirect('historico')

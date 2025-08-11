@@ -1,4 +1,4 @@
-const texto = document.querySelector(".texto");
+const texto = document.querySelector("#texto-traduzido");
 const btnStart = document.querySelector("#btnStart");
 const btnStop = document.querySelector("#btnStop");
 

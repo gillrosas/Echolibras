@@ -1,40 +1,173 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="UTF-8">
-  <title>Texto do PDF</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conteúdo do PDF</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8f9fa;
+            overflow: hidden;
+        }
+
+        header .nav-list {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        header .nav-item {
+            margin-right: 15px;
+        }
+
+        header .nav-link {
+            font-size: 1.55rem;
+            padding: 0.25rem 0.75rem;
+            font-weight: bold;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .text-content-box {
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.075);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 65vh;
+            overflow-y: auto;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            color: #343a40;
+        }
+
+        .btn-back-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1050;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-back-floating:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+        }
+    </style>
 </head>
 <body>
-  <h1>Texto Extraído do PDF</h1>
+<header class="bg-primary text-white py-2 shadow">
+    <div class="container d-flex justify-content-between align-items-center">
+        <div class="logo">
+            <h1 class="h1 m-1" style="font-family: Arial, sans-serif; font-weight: bold">TRADUTOR DE LIBRAS</h1>
+        </div>
+        <ul class="nav-list d-flex">
+            <li class="nav-item h2 m-2">
+                <a class="nav-link text-white" href="{% url 'home' %}">PÁGINA INICIAL</a>
+            </li>
+            <li class="nav-item h2 m-2">
+                <a class="nav-link text-white">{{ user.username }}</a>
+            </li>
+            {% if user.is_authenticated %}
+                <a class="btn btn-outline-danger nav-link h1 m-1" href="{% url 'logout' %}">Sair</a>
+            {% else %}
+                <a class="btn btn-outline-success nav-link h1 m-1" href="{% url 'login' %}">Entrar</a>
+            {% endif %}
+        </ul>
+    </div>
+</header>
 
-  <pre vw-accessibility id="texto-traduzido">{{ texto }}</pre>
+<main>
+    <div class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <h1 class="text-center mb-4 text-primary fw-bold">Conteúdo do PDF</h1>
+                <div class="text-content-box vw-accessibility" id="pdf-text-container">
+                    <!-- Aqui o texto será inserido dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
 
-  <!-- VLibras -->
-  <div vw class="enabled">
+<a href="{% url 'upload_pdf' %}" class="btn btn-primary btn-back-floating" title="Voltar">
+    <i class="bi bi-arrow-left"></i>
+</a>
+
+<div vw class="enabled">
     <div vw-access-button class="active"></div>
     <div vw-plugin-wrapper>
-      <div class="vw-plugin-top-wrapper"></div>
+        <div class="vw-plugin-top-wrapper"></div>
     </div>
-  </div>
+</div>
 
-  <!-- Scripts -->
-  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      if (window.VLibras) {
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Insere o texto do PDF em um <p> dentro da div
+    const textoBruto = `{{ texto|escapejs }}`; // escapa para JS seguro
+    const container = document.getElementById("pdf-text-container");
+
+    const p = document.createElement("p");
+    p.innerText = textoBruto;
+    container.appendChild(p);
+
+    // 2. Inicializa o VLibras Widget
+    if (window.VLibras) {
         new window.VLibras.Widget('https://vlibras.gov.br/app');
+    }
 
-        // Forçar abertura automática após o carregamento
-        setTimeout(() => {
-          const botaoVLibras = document.querySelector("div[vw-access-button]");
-          if (botaoVLibras) {
+    // 3. Depois de um timeout, tenta ativar o VLibras e simula click no texto para forçar a tradução
+    setTimeout(() => {
+        const botaoVLibras = document.querySelector("div[vw-access-button]");
+        if (botaoVLibras && !botaoVLibras.classList.contains("active")) {
             botaoVLibras.click();
-          }
-        }, 1500);
-      } else {
-        console.warn("VLibras não carregou corretamente.");
-      }
-    });
-  </script>
+            console.log("VLibras ativado automaticamente.");
+        }
+
+        if (window.VLibras && window.VLibras.api && typeof window.VLibras.api.widgetLoadApis === "function") {
+            window.VLibras.api.widgetLoadApis();
+            console.log("VLibras reprocessou a leitura.");
+        }
+
+        // Simula o click no parágrafo com o texto para disparar a tradução automática
+        p.click();
+        console.log("Clique simulado no texto para disparar tradução.");
+    }, 3000);
+});
+</script>
+
+<footer class="bg-primary text-white py-1 text-center shadow mt-auto">
+    <p class="mb-0">Direitos reservados ao time @Softlink</p>
+</footer>
 </body>
 </html>
