@@ -1,16 +1,28 @@
+import os.path
+
 from django.contrib.auth import authenticate, login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import JsonResponse
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import logout
-from .models import Traducao
+from .models import Traducao, AmostraLibras, LetraLibras
 from django.core.exceptions import ValidationError
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.models import User
 from .forms import UploadFileForm
 from .utils import extrair_texto_pdf
 from django.utils import timezone
+from django.views.decorators.csrf import csrf_exempt
+import joblib
+import numpy as np
+import json
+import cv2
+import mediapipe as mp
+import base64
+import base64
+import os
+from django.conf import settings
 
 
 def login_view(request):
@@ -134,3 +146,55 @@ def deletar_traducao(request, traducao_id):
         traducao = get_object_or_404(Traducao, id=traducao_id, usuario=request.user)
         traducao.delete()
     return redirect('historico')
+
+
+@csrf_exempt
+def reconhecer_letra(request):
+    if request.method == "POST":
+        try:
+            dados = json.loads(request.body)
+            imagem_base64 = dados.get("imagem")
+            if not imagem_base64:
+                return JsonResponse({"erro": "Nenhuma imagem enviada"}, status=400)
+
+            imagem_base64 = imagem_base64.split(",")[1]
+            img_bytes = base64.b64decode(imagem_base64)
+            np_arr = np.frombuffer(img_bytes, np.uint8)
+            img = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+
+            mp_hands = mp.solutions.hands
+            with mp_hands.Hands(static_image_mode=True, max_num_hands=1) as hands:
+                results = hands.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+                if not results.multi_hand_landmarks:
+                    return JsonResponse({"erro": "Nenhuma mão detectada"}, status=400)
+
+                pontos_capturados = []
+                x_min, y_min, x_max, y_max =1, 1, 0, 0
+                for lm in results.multi_hand_landmarks[0].landmark:
+                    pontos_capturados.extend([lm.x, lm.y, lm.z])
+                    x_min = min(x_min, lm.x)
+                    y_min = min(y_min, lm.y)
+                    x_max = max(x_max, lm.x)
+                    y_max = max(y_max, lm.y)
+
+
+            pontos_capturados_np = np.array(pontos_capturados)
+            todas_amostras = AmostraLibras.objects.all()
+            menor_dist = float('inf')
+            letra_mais_proxima = None
+
+            for amostra in todas_amostras:
+                pontos_amostra = np.array(amostra.pontos).flatten()
+                dist = np.linalg.norm(pontos_capturados_np - pontos_amostra)
+                if dist < menor_dist:
+                    menor_dist = dist
+                    letra_mais_proxima = amostra.letra.label
+
+            if letra_mais_proxima:
+                return JsonResponse({"letra": letra_mais_proxima})
+            else:
+                return JsonResponse({"erro": "Nenhuma amostra no banco"}, status=400)
+
+        except Exception as e:
+            return JsonResponse({"erro": str(e)}, status=400)
+    return render(request,'core/reconhecer_letra.html')

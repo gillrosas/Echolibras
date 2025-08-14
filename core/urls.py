@@ -30,5 +30,6 @@ urlpatterns = [
     path('processar/', views.processar_pdf, name='processar_pdf'),
     path('gestos/', views.gestos, name='gestos'),
     path('deletar-traducao/<int:traducao_id>/', views.deletar_traducao, name='deletar_traducao'),
+    path('reconhecer-letra/', views.reconhecer_letra, name='reconhecer_letra'),
 ]
 

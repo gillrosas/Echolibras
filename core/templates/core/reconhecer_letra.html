@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Reconhecimento de Letras Libras</title>
+<style>
+  #container {
+    position: relative;
+    width: 640px;
+    height: 480px;
+  }
+  video, canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  #output {
+    font-size: 2rem;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Reconhecimento de Letras Libras</h1>
+<div id="container">
+  <video id="video" autoplay playsinline></video>
+  <canvas id="overlay"></canvas>
+</div>
+<div id="output">Letra: <span id="letra"></span></div>
+
+<script>
+const video = document.getElementById('video');
+const overlay = document.getElementById('overlay');
+const ctxOverlay = overlay.getContext('2d');
+const output = document.getElementById('letra');
+
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+    video.srcObject = stream;
+
+    video.addEventListener('loadedmetadata', () => {
+      overlay.width = video.videoWidth;
+      overlay.height = video.videoHeight;
+      drawOverlay(); // começa o loop do desenho
+    });
+
+  } catch (error) {
+    console.error('Erro ao acessar a câmera:', error);
+  }
+}
+
+function drawOverlay() {
+  ctxOverlay.clearRect(0, 0, overlay.width, overlay.height);
+
+  // Exemplo: desenhar um quadrado verde no centro
+  const boxWidth = 200;
+  const boxHeight = 200;
+  const x = (overlay.width - boxWidth) / 2;
+  const y = (overlay.height - boxHeight) / 2;
+
+  ctxOverlay.strokeStyle = 'lime';
+  ctxOverlay.lineWidth = 3;
+  ctxOverlay.strokeRect(x, y, boxWidth, boxHeight);
+
+  requestAnimationFrame(drawOverlay);
+}
+
+function getCSRFToken() {
+  let cookieValue = null;
+  const name = 'csrftoken';
+  if (document.cookie && document.cookie !== '') {
+    const cookies = document.cookie.split(';');
+    for (const cookie of cookies) {
+      const c = cookie.trim();
+      if (c.startsWith(name + '=')) {
+        cookieValue = decodeURIComponent(c.substring(name.length + 1));
+        break;
+      }
+    }
+  }
+  return cookieValue;
+}
+
+async function sendFrame() {
+  if (video.videoWidth === 0 || video.videoHeight === 0) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(video, 0, 0);
+
+  const imagemBase64 = canvas.toDataURL('image/jpeg');
+
+  try {
+    const response = await fetch('/reconhecer-letra/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRFToken': getCSRFToken()
+      },
+      body: JSON.stringify({ imagem: imagemBase64 })
+    });
+    const data = await response.json();
+    if (data.letra) {
+      output.textContent = data.letra;
+    } else if (data.erro) {
+      output.textContent = 'Erro: ' + data.erro;
+    }
+  } catch (error) {
+    console.error('Erro ao enviar frame:', error);
+  }
+}
+
+startCamera();
+setInterval(sendFrame, 500);
+</script>
+
+</body>
+</html>
+
